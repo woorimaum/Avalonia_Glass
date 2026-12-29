@@ -1,0 +1,97 @@
+<UserControl x:Class="AvaloniaGlass.Views.Pages.IconsPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:AvaloniaGlass.Views.CustomControls"
+             xmlns:models="using:AvaloniaGlass.Models"
+             xmlns:pages="using:AvaloniaGlass.ViewModels.Pages"
+             x:Name="Root"
+             x:DataType="pages:IconsPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.icon">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Face" Background="Transparent" CornerRadius="18">
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Setter Property="Width" Value="124" />
+      <Setter Property="Height" Value="112" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ Border#Face, Button.icon:focus-visible /template/ Border#Face">
+      <Setter Property="Background" Value="{DynamicResource TrackBrush}" />
+    </Style>
+    <Style Selector="TextBox.search">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="TextBox.search /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="TextBox.search:pointerover /template/ Border#PART_BorderElement, TextBox.search:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <StackPanel MaxWidth="1096" Margin="32,128,32,90">
+      <StackPanel Margin="12,0,12,26" Spacing="10">
+        <TextBlock Text="아이콘" FontSize="44" FontWeight="Bold" LetterSpacing="-1" />
+        <TextBlock Text="커서를 올리면 저마다의 움직임을 재생합니다. 누르면 경로 데이터를 복사합니다." FontSize="16" Foreground="{DynamicResource MutedBrush}" />
+      </StackPanel>
+
+      <Grid ColumnDefinitions="*,220,220" ColumnSpacing="36" Margin="12,0,12,26">
+        <Border Height="46" CornerRadius="23" Background="{DynamicResource TrackBrush}">
+          <Grid ColumnDefinitions="Auto,*">
+            <controls:GlassIcon Kind="search" Size="18" Margin="18,0,4,0" Foreground="{DynamicResource MutedBrush}" />
+            <TextBox Grid.Column="1" Classes="search" Text="{Binding SearchText}" PlaceholderText="이름으로 찾기 (예: 종, bell)" Margin="0,0,14,0" AutomationProperties.Name="아이콘 찾기" />
+          </Grid>
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+          <TextBlock Text="크기" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+          <controls:GlassSlider Minimum="18" Maximum="44" SmallChange="2" Value="{Binding IconSize}" AutomationProperties.Name="아이콘 크기" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="4">
+          <TextBlock Text="굵기" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+          <controls:GlassSlider Minimum="1" Maximum="3" SmallChange="0.2" Value="{Binding StrokeWidth}" AutomationProperties.Name="아이콘 굵기" />
+        </StackPanel>
+      </Grid>
+
+      <Panel>
+        <ItemsControl ItemsSource="{Binding Icons}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel HorizontalAlignment="Center" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="models:IconInfo">
+              <Button Classes="icon" Margin="5" Click="HandleIconClick" PointerEntered="HandleIconPointerEntered" AutomationProperties.Name="{Binding Label}">
+                <StackPanel Spacing="12" VerticalAlignment="Center">
+                  <controls:GlassIcon Kind="{Binding Name}"
+                                      Height="44"
+                                      Size="{Binding #Root.((pages:IconsPageViewModel)DataContext).IconSize}"
+                                      StrokeWidth="{Binding #Root.((pages:IconsPageViewModel)DataContext).StrokeWidth}"
+                                      HorizontalAlignment="Center" />
+                  <TextBlock Text="{Binding Name}" FontSize="12" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="맞는 아이콘이 없습니다. 다른 이름으로 찾아 보세요."
+                   IsVisible="{Binding HasNoResult}"
+                   Foreground="{DynamicResource MutedBrush}"
+                   FontSize="15"
+                   HorizontalAlignment="Center"
+                   Margin="0,60" />
+      </Panel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

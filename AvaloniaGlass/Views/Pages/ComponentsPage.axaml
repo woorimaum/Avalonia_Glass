@@ -1,0 +1,330 @@
+<UserControl x:Class="AvaloniaGlass.Views.Pages.ComponentsPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:AvaloniaGlass.Views.CustomControls"
+             xmlns:pages="using:AvaloniaGlass.ViewModels.Pages"
+             x:DataType="pages:ComponentsPageViewModel">
+  <ScrollViewer>
+    <StackPanel MaxWidth="1096" Margin="32,128,32,64">
+      <StackPanel Margin="12,0,12,26" Spacing="10">
+        <TextBlock Text="컴포넌트" FontSize="44" FontWeight="Bold" LetterSpacing="-1" />
+        <TextBlock Text="눌러 보고, 끌어 보고, 던져 보세요. 움직임이 설명입니다." FontSize="16" Foreground="{DynamicResource MutedBrush}" />
+      </StackPanel>
+
+      <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+        <controls:Tile Grid.ColumnSpan="2" Height="350" Header="작업 단추" Description="떨어져 있던 물방울이 누르면 녹아들고, 일이 끝나면 체크가 그려집니다.">
+          <StackPanel Orientation="Horizontal" Spacing="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <controls:GlassActionButton Text="저장하기"
+                                        PendingText="저장하는 중"
+                                        SuccessText="저장했습니다"
+                                        ResetAfter="0:0:2"
+                                        Command="{Binding SaveCommand}" />
+            <controls:GlassActionButton Text="보내기"
+                                        PendingText="보내는 중"
+                                        SuccessText="보냈습니다"
+                                        Material="Tinted"
+                                        Fill="#3291FF"
+                                        Foreground="White"
+                                        ResetAfter="0:0:2"
+                                        Command="{Binding SaveCommand}" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Column="2" Height="350" Header="단추" Description="커서가 올라오면 출렁이고, 누른 채 끌면 젤리처럼 늘어납니다.">
+          <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <controls:GlassButton Width="56" Height="56" Padding="0" Icon="heart" IconSize="22" Tint="0.2" AutomationProperties.Name="좋아요" />
+            <controls:GlassButton Width="56" Height="56" Padding="0" Icon="bell" IconSize="22" Material="Tinted" Fill="#FF375F" Foreground="White" AutomationProperties.Name="알림" />
+            <controls:GlassButton Width="56" Height="56" Padding="0" Icon="settings" IconSize="22" Tint="0.2" AutomationProperties.Name="설정" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="1" Height="390" Header="알람" Description="다시 울리기는 숫자가 굴러가고, 끄려면 끝까지 밀어야 합니다.">
+          <StackPanel VerticalAlignment="Center" Margin="26,0" Spacing="20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <controls:RollingCounter Value="{Binding AlarmHour}" Digits="2" FontSize="64" FontWeight="Light" />
+              <TextBlock Text=":" FontSize="64" FontWeight="Light" Margin="4,-6,4,0" />
+              <controls:RollingCounter Value="{Binding AlarmMinute}" Digits="2" FontSize="64" FontWeight="Light" />
+            </StackPanel>
+            <controls:GlassButton Icon="alarm" Content="5분 뒤에 다시" Command="{Binding SnoozeCommand}" HorizontalAlignment="Center" />
+            <controls:GlassSlideToConfirm Text="밀어서 끄기" Command="{Binding StopAlarmCommand}" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Height="390" Header="카드" Description="뒤로 흐르는 색이 서리 낀 면에 번지고 테두리에서 중심 쪽으로 강하게 휩니다.">
+          <Panel>
+            <controls:ColorMarquee />
+            <controls:GlassCard Width="300" HorizontalAlignment="Center" VerticalAlignment="Center" IsLive="True">
+              <StackPanel Spacing="4">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="서울" FontSize="17" FontWeight="SemiBold" />
+                  <controls:GlassIcon Grid.Column="1" Kind="cloud" Size="26" />
+                </Grid>
+                <TextBlock Text="21°" FontSize="60" FontWeight="Light" />
+                <TextBlock Text="구름 조금 · 최고 24° 최저 15°" FontSize="14" />
+                <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,14" />
+                <Grid ColumnDefinitions="*,*,*">
+                  <StackPanel HorizontalAlignment="Left" Spacing="2">
+                    <TextBlock Text="습도" FontSize="12" Opacity="0.65" />
+                    <TextBlock Text="48%" FontSize="15" FontWeight="Medium" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" HorizontalAlignment="Center" Spacing="2">
+                    <TextBlock Text="바람" FontSize="12" Opacity="0.65" />
+                    <TextBlock Text="2.4 m/s" FontSize="15" FontWeight="Medium" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" HorizontalAlignment="Right" Spacing="2">
+                    <TextBlock Text="자외선" FontSize="12" Opacity="0.65" />
+                    <TextBlock Text="보통" FontSize="15" FontWeight="Medium" />
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </controls:GlassCard>
+          </Panel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="2" Height="330" Header="탭과 계수기" Description="표시가 렌즈가 되어 미끄러집니다. 잡고 끌어도 됩니다.">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="22">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <controls:RollingCounter Value="{Binding Distance}" FontSize="48" FontWeight="SemiBold" />
+              <TextBlock Text="km" FontSize="20" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Bottom" Margin="8,0,0,8" />
+            </StackPanel>
+            <controls:GlassTabs Items="{Binding Routes}" SelectedIndex="{Binding SelectedRoute}" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="2" Grid.Column="1" Height="330" Header="슬라이더" Description="쥐면 손잡이가 투명해지며 트랙의 색이 휩니다.">
+          <StackPanel VerticalAlignment="Center" Margin="34,0" Spacing="26">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+              <controls:GlassIcon Kind="sun" Size="22" />
+              <TextBlock Text="{Binding BrightnessPercent, StringFormat={}{0}%}" FontSize="22" FontWeight="Medium" VerticalAlignment="Center" />
+            </StackPanel>
+            <controls:GlassSlider Maximum="100" SmallChange="5" Value="{Binding Brightness}" AutomationProperties.Name="밝기" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="2" Grid.Column="2" Height="330" Header="스위치" Description="방울로 부풀어 건너갑니다. 던져도 따라옵니다.">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="24">
+            <StackPanel Orientation="Horizontal" Spacing="18">
+              <controls:GlassIcon Kind="wifi" Size="22" />
+              <controls:GlassSwitch IsChecked="{Binding IsWifiOn}" AutomationProperties.Name="와이파이" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="18">
+              <controls:GlassIcon Kind="alarm" Size="22" />
+              <controls:GlassSwitch IsChecked="{Binding IsAlarmOn}" Accent="#FF6B3D" AutomationProperties.Name="알람" />
+            </StackPanel>
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="3" Height="300" Header="체크 박스" Description="색이 가운데에서 차오르고 체크가 획으로 그려집니다.">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="18">
+            <controls:GlassCheckBox Text="보고서 제출하기" IsChecked="{Binding IsDone}" FontSize="15" />
+            <controls:GlassCheckBox Text="중요 표시" IsCircle="True" IsChecked="{Binding IsStarred}" FontSize="15" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="3" Grid.Column="1" Height="300" Header="배지" Description="글이 쉬지 않고 흐릅니다. 커서를 올리면 빨라집니다.">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="18">
+            <controls:GlassBadge Text="새로 나왔습니다" />
+            <controls:GlassBadge Text="지금 방송 중" Fill="#FF375F" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="3" Grid.Column="2" Height="300" Header="알림" Description="창 아래에서 튀어 올라 쌓였다가 차례로 내려갑니다.">
+          <controls:GlassButton Icon="bell" Content="알림 띄우기" Command="{Binding ShowToastCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </controls:Tile>
+        <controls:Tile Grid.Row="4" Grid.ColumnSpan="2" Height="320" Header="단추 묶음" Description="관련된 단추가 한 몸의 유리를 나눠 씁니다. 아이콘을 가리키면 말이 옆에 들어오고, 점 세 개를 누르면 유리가 메뉴로 자랍니다.">
+          <Grid ColumnDefinitions="*,Auto" Margin="40,0,48,0">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="24">
+              <controls:GlassButtonGroup HorizontalAlignment="Center">
+                <controls:GlassButtonGroupItem Icon="mail" Content="읽음으로" IsRevealing="True" Command="{Binding AnnounceCommand}" CommandParameter="읽음으로 표시했습니다" />
+                <controls:GlassButtonGroupItem Icon="flag" Content="표시" IsRevealing="True" Command="{Binding AnnounceCommand}" CommandParameter="표시했습니다" />
+                <controls:GlassButtonGroupItem Icon="bell" Content="알림 끄기" IsRevealing="True" Command="{Binding AnnounceCommand}" CommandParameter="이 대화의 알림을 껐습니다" />
+                <controls:GlassButtonGroupSeparator />
+                <controls:GlassButtonGroupItem Icon="trash" Content="삭제" IsRevealing="True" Command="{Binding AnnounceCommand}" CommandParameter="삭제했습니다" />
+                <controls:GlassButtonGroupItem Icon="more" AutomationProperties.Name="더 보기">
+                  <controls:GlassButtonGroupItem.PopupContent>
+                    <controls:GlassMenuList MinWidth="180">
+                      <controls:GlassMenuItem Icon="archive" Text="보관하기" Command="{Binding AnnounceCommand}" CommandParameter="보관했습니다" />
+                      <controls:GlassMenuItem Icon="folder" Text="옮기기" Command="{Binding AnnounceCommand}" CommandParameter="옮겼습니다" />
+                      <controls:GlassMenuItem Icon="copy" Text="링크 복사" Command="{Binding AnnounceCommand}" CommandParameter="링크를 복사했습니다" />
+                    </controls:GlassMenuList>
+                  </controls:GlassButtonGroupItem.PopupContent>
+                </controls:GlassButtonGroupItem>
+              </controls:GlassButtonGroup>
+              <StackPanel Orientation="Horizontal" Spacing="14" HorizontalAlignment="Center">
+                <controls:GlassButtonGroup Fill="#3291FF" Foreground="White">
+                  <controls:GlassButtonGroupItem Icon="download" Content="내려받기" Command="{Binding AnnounceCommand}" CommandParameter="PNG 로 내려받았습니다" />
+                  <controls:GlassButtonGroupSeparator />
+                  <controls:GlassButtonGroupItem Icon="chevron-down" IconSize="16" Padding="10,0" AutomationProperties.Name="형식 고르기">
+                    <controls:GlassButtonGroupItem.PopupContent>
+                      <controls:GlassMenuList MinWidth="160">
+                        <controls:GlassMenuItem Text="PNG" Shortcut="그림" Command="{Binding AnnounceCommand}" CommandParameter="PNG 로 내려받았습니다" />
+                        <controls:GlassMenuItem Text="SVG" Shortcut="벡터" Command="{Binding AnnounceCommand}" CommandParameter="SVG 로 내려받았습니다" />
+                        <controls:GlassMenuItem Text="PDF" Shortcut="문서" Command="{Binding AnnounceCommand}" CommandParameter="PDF 로 내려받았습니다" />
+                      </controls:GlassMenuList>
+                    </controls:GlassButtonGroupItem.PopupContent>
+                  </controls:GlassButtonGroupItem>
+                </controls:GlassButtonGroup>
+                <controls:GlassButtonGroup Material="Clear" Tint="0.45" Foreground="{DynamicResource ForegroundBrush}">
+                  <TextBlock Text="브랜치" FontSize="13" VerticalAlignment="Center" Margin="12,0,2,0" Foreground="{DynamicResource MutedBrush}" />
+                  <controls:GlassButtonGroupItem Icon="layers" Content="main" Command="{Binding AnnounceCommand}" CommandParameter="main 브랜치입니다" />
+                </controls:GlassButtonGroup>
+              </StackPanel>
+            </StackPanel>
+            <controls:GlassButtonGroup Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center">
+              <controls:GlassButtonGroupItem Icon="plus" Padding="0" Command="{Binding ZoomInCommand}" AutomationProperties.Name="크게" />
+              <Border Width="52" Height="28">
+                <TextBlock Text="{Binding ZoomPercent, StringFormat={}{0}%}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <controls:GlassButtonGroupItem Icon="minus" Padding="0" Command="{Binding ZoomOutCommand}" AutomationProperties.Name="작게" />
+            </controls:GlassButtonGroup>
+          </Grid>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="4" Grid.Column="2" Height="320" Header="고르기" Description="단추에서 목록이 부풀어 나오고, 둘을 잇던 목이 늘어나다 끊어집니다.">
+          <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,56,0,0" Spacing="10">
+            <TextBlock Text="배송" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" Margin="6,0" />
+            <controls:GlassSelect Items="{Binding Speeds}" SelectedIndex="{Binding SelectedSpeed}" PlaceholderText="빠르기를 고르세요" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="5" Height="340" Header="펼침 메뉴" Description="할 일 몇 가지가 단추에서 목으로 이어져 나옵니다. 둥근 단추는 제자리에서 메뉴가 됩니다.">
+          <StackPanel Orientation="Horizontal" Spacing="14" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,60,0,0">
+            <controls:GlassDropdownMenu Content="정리" Icon="folder">
+              <controls:GlassDropdownMenu.PopupContent>
+                <controls:GlassMenuList>
+                  <controls:GlassMenuItem Icon="pencil" Text="이름 바꾸기" Command="{Binding AnnounceCommand}" CommandParameter="이름을 바꿨습니다" />
+                  <controls:GlassMenuItem Icon="copy" Text="복제하기" Command="{Binding AnnounceCommand}" CommandParameter="복제했습니다" />
+                  <controls:GlassMenuItem Icon="archive" Text="보관하기" Command="{Binding AnnounceCommand}" CommandParameter="보관했습니다" />
+                  <controls:GlassMenuSeparator />
+                  <controls:GlassMenuItem Icon="trash" Text="삭제하기" IsDestructive="True" Command="{Binding AnnounceCommand}" CommandParameter="삭제했습니다" />
+                </controls:GlassMenuList>
+              </controls:GlassDropdownMenu.PopupContent>
+            </controls:GlassDropdownMenu>
+            <controls:GlassDropdownMenu Width="44" Padding="0" Icon="more" Motion="Morph" AutomationProperties.Name="더 보기">
+              <controls:GlassDropdownMenu.PopupContent>
+                <controls:GlassMenuList MinWidth="170">
+                  <controls:GlassMenuItem Icon="star" Text="즐겨찾기" Command="{Binding AnnounceCommand}" CommandParameter="즐겨찾기에 넣었습니다" />
+                  <controls:GlassMenuItem Icon="flag" Text="표시하기" Command="{Binding AnnounceCommand}" CommandParameter="표시했습니다" />
+                  <controls:GlassMenuItem Icon="download" Text="내려받기" Command="{Binding AnnounceCommand}" CommandParameter="내려받았습니다" />
+                </controls:GlassMenuList>
+              </controls:GlassDropdownMenu.PopupContent>
+            </controls:GlassDropdownMenu>
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="5" Grid.Column="1" Height="340" Header="메뉴" Description="단추의 유리가 메뉴 쪽으로 던져져 부풀었다가 메뉴의 모서리를 입습니다.">
+          <controls:GlassMenu Content="보기" Icon="layers" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,44,0,0">
+            <controls:GlassMenu.PopupContent>
+              <controls:GlassMenuList>
+                <controls:GlassMenuItem Kind="Check" Text="사이드바" Shortcut="Ctrl+B" IsChecked="True" />
+                <controls:GlassMenuItem Kind="Check" Text="상태 표시줄" />
+                <controls:GlassMenuSeparator />
+                <controls:GlassMenuLabel Text="정렬" />
+                <controls:GlassMenuItem Kind="Radio" GroupName="sort" Text="이름순" IsChecked="True" />
+                <controls:GlassMenuItem Kind="Radio" GroupName="sort" Text="바꾼 날짜순" />
+                <controls:GlassMenuItem Kind="Radio" GroupName="sort" Text="크기순" />
+                <controls:GlassMenuSeparator />
+                <controls:GlassMenuItem Icon="plus" Text="새 폴더" Shortcut="Ctrl+Shift+N" Command="{Binding AnnounceCommand}" CommandParameter="새 폴더를 만들었습니다" />
+              </controls:GlassMenuList>
+            </controls:GlassMenu.PopupContent>
+          </controls:GlassMenu>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="5" Grid.Column="2" Height="340" Header="팝오버" Description="단추가 글을 놓고 제자리에서 작은 면으로 펼쳐집니다. 닫으면 다시 접혀 들어갑니다.">
+          <controls:GlassPopover Content="{Binding ReminderText}" Icon="bell" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <controls:GlassPopover.PopupContent>
+              <StackPanel Width="250" Margin="8,14,8,8">
+                <TextBlock Text="언제 알려 드릴까요?" FontSize="15" FontWeight="SemiBold" Margin="12,0" />
+                <TextBlock Text="고른 때에 한 번 알려 드립니다." FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="12,4,12,8" />
+                <controls:GlassMenuList Margin="0" MinWidth="0">
+                  <controls:GlassMenuItem Icon="alarm" Text="한 시간 뒤" Command="{Binding PickReminderCommand}" CommandParameter="한 시간 뒤" />
+                  <controls:GlassMenuItem Icon="moon" Text="오늘 저녁 8시" Command="{Binding PickReminderCommand}" CommandParameter="오늘 저녁 8시" />
+                  <controls:GlassMenuItem Icon="sun" Text="내일 아침" Command="{Binding PickReminderCommand}" CommandParameter="내일 아침" />
+                </controls:GlassMenuList>
+              </StackPanel>
+            </controls:GlassPopover.PopupContent>
+          </controls:GlassPopover>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="6" Grid.ColumnSpan="3" Height="440" Header="찾기" Description="비워 둔 채 가리키고 잠시 기다리면 찾을 갈래가 끝에서 물방울로 맺힙니다. 글을 쓰면 녹아들고, 칸이 아래로 자라 찾은 것을 보여 줍니다. 탭이나 오른쪽 화살표는 옅은 말을 받아들입니다.">
+          <controls:GlassSearch Width="560"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                Margin="0,52,0,0"
+                                Layers="{Binding SearchLayers}"
+                                Query="{Binding SearchQuery}"
+                                Watermark="앱, 파일, 사람, 할 일 찾기"
+                                ActionCommand="{Binding OpenResultCommand}" />
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="7" Grid.ColumnSpan="2" Height="470" Header="아코디언" Description="알약을 누르면 폭과 높이가 함께 자라 카드가 되고, 다른 알약은 자리를 비켜 줍니다. 옆의 단추로 카드를 넘기거나 닫습니다.">
+          <Grid ColumnDefinitions="*,Auto" Margin="40,0,32,0">
+            <controls:GlassAccordion x:Name="Pillars" VerticalAlignment="Center">
+              <controls:GlassAccordionItem Header="굴절">
+                <TextBlock TextWrapping="Wrap" LineHeight="22" Text="유리는 자기보다 먼저 그려진 화면을 테두리에서 안쪽으로 휩니다. 가장자리로 갈수록 세게 휘고 색마다 조금씩 다르게 휩니다." />
+              </controls:GlassAccordionItem>
+              <controls:GlassAccordionItem Header="서리">
+                <TextBlock TextWrapping="Wrap" LineHeight="22" Text="열리는 면은 뒤를 10 DIP 만큼 흐리고 60% 를 덮어, 글이 많은 화면 위에서도 위에 놓인 글이 읽힙니다." />
+              </controls:GlassAccordionItem>
+              <controls:GlassAccordionItem Header="물방울">
+                <TextBlock TextWrapping="Wrap" LineHeight="22" Text="두 몸이 부드럽게 합쳐져, 떨어질 때는 목이 늘어나다 끊어지고 다가올 때는 다시 이어집니다." />
+              </controls:GlassAccordionItem>
+              <controls:GlassAccordionItem Header="스프링">
+                <TextBlock TextWrapping="Wrap" LineHeight="22" Text="움직임은 해석해로 푸는 감쇠 스프링을 따릅니다. 프레임 간격이 들쭉날쭉해도 흔들리지 않고, 중간에 방향을 바꿔도 이어집니다." />
+              </controls:GlassAccordionItem>
+            </controls:GlassAccordion>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="10" IsVisible="{Binding #Pillars.IsAnyOpen}">
+              <controls:GlassButton Width="40" Height="40" Padding="0" Icon="chevron-down" IconSize="16" RenderTransform="rotate(180deg)" Command="{Binding #Pillars.PreviousCommand}" AutomationProperties.Name="이전" />
+              <controls:GlassButton Width="40" Height="40" Padding="0" Icon="chevron-down" IconSize="16" Command="{Binding #Pillars.NextCommand}" AutomationProperties.Name="다음" />
+              <controls:GlassButton Width="40" Height="40" Padding="0" Icon="close" IconSize="16" Command="{Binding #Pillars.CloseCommand}" AutomationProperties.Name="닫기" />
+            </StackPanel>
+          </Grid>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="7" Grid.Column="2" Height="470" Header="날짜 바퀴" Description="튕기면 미끄러지다 한 칸에 정확히 내려앉고, 끝을 넘겨 끌면 늘어났다 돌아옵니다. 휠과 화살표 글쇠로도 돌립니다.">
+          <StackPanel VerticalAlignment="Center" Spacing="18">
+            <controls:GlassDateReel Value="{Binding ReelValue}" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding ReelText}" HorizontalAlignment="Center" FontSize="14" Foreground="{DynamicResource MutedBrush}" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="8" Height="300" Header="입력 칸" Description="글을 쓰면 지우기 단추가 끝에서 물방울로 떨어져 나옵니다. 틀린 값은 칸을 떨게 하고 알림을 띄웁니다.">
+          <StackPanel VerticalAlignment="Center" Margin="24,0" Spacing="14">
+            <controls:GlassInput Text="{Binding Website}" StartText="https://" EndText=".com" Watermark="mysite" />
+            <controls:GlassInput x:Name="EmailInput"
+                                 Text="{Binding Email}"
+                                 Watermark="you@example.com"
+                                 StartIcon="mail"
+                                 IsRequired="True"
+                                 Pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                                 RequiredMessage="이메일을 입력하세요"
+                                 PatternMessage="이메일 형식이 아닙니다" />
+            <controls:GlassButton x:Name="SubscribeButton" Content="구독하기" HorizontalAlignment="Right" Margin="0,26,0,0" />
+          </StackPanel>
+        </controls:Tile>
+
+        <controls:Tile Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="2" Height="300" Header="대화 상자" Description="화면이 어두워져 기다리고, 유리 창이 한가운데에서 제 크기를 조금 지나쳤다가 자리를 잡습니다.">
+          <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <controls:GlassButton Icon="trash" Content="휴지통 비우기" Command="{Binding OpenTrashDialogCommand}" />
+            <controls:GlassButton Icon="pencil" Content="이름 바꾸기" Command="{Binding OpenRenameDialogCommand}" />
+            <controls:GlassDialog IsOpen="{Binding IsTrashDialogOpen}"
+                                  IsAlert="True"
+                                  IsDestructive="True"
+                                  Title="휴지통을 비울까요?"
+                                  Message="휴지통의 항목 12개가 영구히 지워집니다. 되돌릴 수 없습니다."
+                                  PrimaryText="휴지통 비우기"
+                                  PrimaryCommand="{Binding EmptyTrashCommand}" />
+            <controls:GlassDialog IsOpen="{Binding IsRenameDialogOpen}"
+                                  Title="보드 이름 바꾸기"
+                                  PrimaryText="저장"
+                                  PrimaryCommand="{Binding RenameBoardCommand}">
+              <controls:GlassDialog.Body>
+                <controls:GlassInput Text="{Binding BoardName}" Watermark="보드 이름" />
+              </controls:GlassDialog.Body>
+            </controls:GlassDialog>
+          </StackPanel>
+        </controls:Tile>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

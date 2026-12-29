@@ -1,0 +1,36 @@
+<Application x:Class="AvaloniaGlass.App"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- Fluent2의 창 제어 버튼과 제목 표시줄이 같은 높이를 사용한다. -->
+      <x:Double x:Key="CaptionButtonHeight">40</x:Double>
+      <FontFamily x:Key="MainFont">Pretendard, fonts:Inter#Inter, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic</FontFamily>
+      <FontFamily x:Key="CodeFont">Cascadia Code, Consolas, DejaVu Sans Mono, monospace</FontFamily>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="/Resources/Styles/Colors.axaml" />
+        <ResourceInclude Source="/Resources/Styles/Controls.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <Fluent2Theme />
+    <!-- 유리 위에 놓이는 글 칸: 테두리와 바탕 없이 글만 남긴다. -->
+    <Style Selector="TextBox.bare">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.bare /template/ Border#PART_BorderElement">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="WindowDrawnDecorations /template/ Button#PART_CloseButton:pointerover /template/ ContentPresenter">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+  </Application.Styles>
+</Application>

@@ -1,0 +1,82 @@
+<Window x:Class="AvaloniaGlass.Views.Windows.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:attached="using:AvaloniaGlass.Views.AttachedProperties"
+        xmlns:controls="using:AvaloniaGlass.Views.CustomControls"
+        xmlns:pages="using:AvaloniaGlass.ViewModels.Pages"
+        xmlns:pageViews="using:AvaloniaGlass.Views.Pages"
+        xmlns:windows="using:AvaloniaGlass.ViewModels.Windows"
+        x:DataType="windows:MainWindowViewModel"
+        Title="Avalonia Glass"
+        Icon="/Resources/Assets/Images/app.ico"
+        Width="1180"
+        Height="820"
+        MinWidth="860"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="Full"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="{StaticResource CaptionButtonHeight}"
+        WindowDrawnDecorations.TitleBarDecorations="MinimizeButton, MaximizeButton, CloseButton"
+        FontFamily="{StaticResource MainFont}"
+        Foreground="{DynamicResource ForegroundBrush}"
+        Background="{DynamicResource PageBrush}"
+        attached:GlassScene.Surface="{DynamicResource PageColor}">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="pages:HomePageViewModel">
+      <pageViews:HomePage />
+    </DataTemplate>
+    <DataTemplate DataType="pages:ComponentsPageViewModel">
+      <pageViews:ComponentsPage />
+    </DataTemplate>
+    <DataTemplate DataType="pages:IconsPageViewModel">
+      <pageViews:IconsPage />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid RowDefinitions="Auto,*">
+    <Border Height="{Binding $parent[Window].ExtendClientAreaTitleBarHeightHint}"
+            Background="{DynamicResource StageBrush}"
+            WindowDecorationProperties.ElementRole="TitleBar">
+      <StackPanel Orientation="Horizontal" Spacing="10" Margin="16,0,0,0"
+                  VerticalAlignment="Center" IsHitTestVisible="False">
+        <Image Source="/Resources/Assets/Images/app.ico" Width="20" Height="20" />
+        <TextBlock Text="{Binding $parent[Window].Title}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+
+    <Panel Grid.Row="1" ClipToBounds="True">
+      <Border Background="{DynamicResource PageBrush}" />
+      <ContentControl Content="{Binding Page}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+
+      <!-- 탐색 헤더 아래로 스크롤되는 콘텐츠를 부드럽게 가린다. -->
+      <Border Height="104" VerticalAlignment="Top" IsHitTestVisible="False">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.35" Color="{DynamicResource PageColor}" />
+            <GradientStop Offset="1" Color="{DynamicResource PageFadeColor}" />
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+      <Panel VerticalAlignment="Top" Margin="32,18,32,0">
+        <Panel HorizontalAlignment="Center">
+          <controls:GlassLayer x:Name="HeaderGlass" IsSwelling="False" Tint="0.5" BlurRadius="6" />
+          <controls:GlassTabs x:Name="PageTabs" HasTrack="False" Items="{Binding TabNames}" SelectedIndex="{Binding SelectedTab}" />
+        </Panel>
+        <controls:GlassButton x:Name="ThemeButton"
+                              Width="46"
+                              Height="46"
+                              Padding="0"
+                              Icon="moon"
+                              IconSize="19"
+                              HorizontalAlignment="Right"
+                              ToolTip.Tip="밝은 화면과 어두운 화면 바꾸기"
+                              AutomationProperties.Name="화면 밝기 바꾸기" />
+      </Panel>
+
+      <controls:ToastHost x:Name="Toasts" />
+      <controls:SweepOverlay x:Name="Sweep" />
+    </Panel>
+  </Grid>
+</Window>

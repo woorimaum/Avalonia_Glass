@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="PageColor">#FBFBFC</Color>
+      <Color x:Key="PageFadeColor">#00FBFBFC</Color>
+      <Color x:Key="ForegroundColor">#0B0B0C</Color>
+      <Color x:Key="MutedColor">#71717A</Color>
+      <Color x:Key="StageColor">#ECECEE</Color>
+      <Color x:Key="GridColor">#1A000000</Color>
+      <Color x:Key="LineColor">#14000000</Color>
+      <Color x:Key="TrackColor">#0F000000</Color>
+      <Color x:Key="HighlightColor">#FFFFFF</Color>
+      <Color x:Key="SliderTrackColor">#C6C5C9</Color>
+      <Color x:Key="WellColor">#12000000</Color>
+      <Color x:Key="AccentColor">#3291FF</Color>
+      <Color x:Key="QuietFillColor">#E8E8EB</Color>
+      <Color x:Key="DangerColor">#FF3B30</Color>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="PageColor">#08090A</Color>
+      <Color x:Key="PageFadeColor">#0008090A</Color>
+      <Color x:Key="ForegroundColor">#F4F4F5</Color>
+      <Color x:Key="MutedColor">#9A9AA3</Color>
+      <Color x:Key="StageColor">#121315</Color>
+      <Color x:Key="GridColor">#1FFFFFFF</Color>
+      <Color x:Key="LineColor">#1CFFFFFF</Color>
+      <Color x:Key="TrackColor">#17FFFFFF</Color>
+      <Color x:Key="HighlightColor">#404040</Color>
+      <Color x:Key="SliderTrackColor">#34353B</Color>
+      <Color x:Key="WellColor">#1FFFFFFF</Color>
+      <Color x:Key="AccentColor">#3291FF</Color>
+      <Color x:Key="QuietFillColor">#2E2F33</Color>
+      <Color x:Key="DangerColor">#FF453A</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <SolidColorBrush x:Key="PageBrush" Color="{DynamicResource PageColor}" />
+  <SolidColorBrush x:Key="ForegroundBrush" Color="{DynamicResource ForegroundColor}" />
+  <SolidColorBrush x:Key="MutedBrush" Color="{DynamicResource MutedColor}" />
+  <SolidColorBrush x:Key="StageBrush" Color="{DynamicResource StageColor}" />
+  <SolidColorBrush x:Key="LineBrush" Color="{DynamicResource LineColor}" />
+  <SolidColorBrush x:Key="TrackBrush" Color="{DynamicResource TrackColor}" />
+  <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource AccentColor}" />
+  <SolidColorBrush x:Key="DangerBrush" Color="{DynamicResource DangerColor}" />
+</ResourceDictionary>

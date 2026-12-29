@@ -1,0 +1,420 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:attached="using:AvaloniaGlass.Views.AttachedProperties"
+                    xmlns:controls="using:AvaloniaGlass.Views.CustomControls">
+
+  <!-- 유리 단추 -->
+  <ControlTheme x:Key="{x:Type controls:GlassButton}" TargetType="controls:GlassButton">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="Padding" Value="20,0" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <controls:GlassLayer x:Name="PART_Glass"
+                               Material="{TemplateBinding Material}"
+                               Fill="{TemplateBinding Fill}"
+                               Tint="{TemplateBinding Tint}" />
+          <StackPanel x:Name="PART_Content"
+                      Orientation="Horizontal"
+                      Spacing="9"
+                      Margin="{TemplateBinding Padding}"
+                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+            <controls:GlassIcon x:Name="PART_Icon"
+                                Kind="{TemplateBinding Icon}"
+                                Size="{TemplateBinding IconSize}"
+                                IsVisible="{TemplateBinding Icon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              VerticalAlignment="Center"
+                              IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:disabled /template/ StackPanel#PART_Content">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+  </ControlTheme>
+
+  <!-- 비동기 작업 단추 -->
+  <ControlTheme x:Key="{x:Type controls:GlassActionButton}" TargetType="controls:GlassActionButton">
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Padding" Value="24,0,0,0" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <controls:GlassLayer x:Name="PART_Glass"
+                               Droplet="Apart"
+                               Material="{TemplateBinding Material}"
+                               Fill="{TemplateBinding Fill}"
+                               Tint="{TemplateBinding Tint}" />
+          <Panel x:Name="PART_Content">
+            <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
+              <controls:SwapText x:Name="PART_Label" VerticalAlignment="Center" />
+              <Panel x:Name="PART_Spacer" />
+            </StackPanel>
+            <controls:GlassIcon x:Name="PART_ActionIcon"
+                                Kind="arrow-right"
+                                Size="20"
+                                Width="48"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center" />
+          </Panel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- 카드 -->
+  <ControlTheme x:Key="{x:Type controls:GlassCard}" TargetType="controls:GlassCard">
+    <Setter Property="Padding" Value="22" />
+    <Setter Property="Tint" Value="0.62" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border CornerRadius="28" BoxShadow="0 16 36 0 #14000000, 0 26 56 0 #14000000" />
+          <controls:GlassLayer IsCard="True"
+                               IsSwelling="False"
+                               IsLive="{TemplateBinding IsLive}"
+                               Tint="{TemplateBinding Tint}"
+                               BlurRadius="3"
+                               Radius="28" />
+          <ContentPresenter Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Margin="{TemplateBinding Padding}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- 알림 -->
+  <ControlTheme x:Key="{x:Type controls:GlassToast}" TargetType="controls:GlassToast">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Height="48">
+          <controls:GlassLayer IsSwelling="False" IsLive="True" Tint="0.68" BlurRadius="6" />
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="20,0,24,0" VerticalAlignment="Center">
+            <controls:GlassIcon x:Name="PART_Icon" Kind="{TemplateBinding Icon}" Size="18" />
+            <TextBlock Text="{TemplateBinding Text}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- 메뉴 줄 -->
+  <ControlTheme x:Key="{x:Type controls:GlassMenuItem}" TargetType="controls:GlassMenuItem">
+    <Setter Property="Height" Value="38" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="PART_Back" Background="Transparent" CornerRadius="13" Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+            <controls:GlassIcon Kind="{TemplateBinding Icon}"
+                                Size="17"
+                                Margin="0,0,11,0"
+                                VerticalAlignment="Center"
+                                IsVisible="{TemplateBinding Icon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Grid.Column="1" Text="{TemplateBinding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="2"
+                       Text="{TemplateBinding Shortcut}"
+                       FontSize="12"
+                       FontWeight="Normal"
+                       Margin="18,0,0,0"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource MutedBrush}"
+                       IsVisible="{TemplateBinding Shortcut, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <controls:GlassIcon x:Name="PART_Check"
+                                Grid.Column="3"
+                                Kind="check"
+                                Size="16"
+                                StrokeWidth="2.2"
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Center"
+                                IsVisible="{TemplateBinding IsChecked}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#PART_Back">
+      <Setter Property="Background" Value="{DynamicResource TrackBrush}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Back">
+      <Setter Property="Background" Value="{DynamicResource TrackBrush}" />
+    </Style>
+    <Style Selector="^.current /template/ Border#PART_Back">
+      <Setter Property="Background" Value="{DynamicResource TrackBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#PART_Back">
+      <Setter Property="Background" Value="{DynamicResource LineBrush}" />
+    </Style>
+    <Style Selector="^[IsDestructive=True]">
+      <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+  </ControlTheme>
+
+  <!-- 메뉴 머리글 -->
+  <ControlTheme x:Key="{x:Type controls:GlassMenuLabel}" TargetType="controls:GlassMenuLabel">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="12,8,12,4" />
+    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+  </ControlTheme>
+
+  <!-- 고르기 -->
+  <ControlTheme x:Key="{x:Type controls:GlassSelect}" TargetType="controls:GlassSelect">
+    <Setter Property="Width" Value="240" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Padding" Value="20,0,18,0" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <controls:GlassLayer x:Name="PART_Glass"
+                               Material="{TemplateBinding Material}"
+                               Fill="{TemplateBinding Fill}"
+                               Tint="{TemplateBinding Tint}" />
+          <Grid x:Name="PART_Content" ColumnDefinitions="*,Auto" Margin="{TemplateBinding Padding}">
+            <TextBlock x:Name="PART_Text" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <controls:GlassIcon Grid.Column="1" Kind="chevron-down" Size="16" VerticalAlignment="Center" />
+          </Grid>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^ /template/ TextBlock#PART_Text.placeholder">
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+    </Style>
+  </ControlTheme>
+
+  <!-- 꾸밈 없는 단추: 유리 위에 놓이는 아이콘이나 글 -->
+  <ControlTheme x:Key="BareButton" TargetType="Button">
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Background="{TemplateBinding Background}"
+                          Padding="{TemplateBinding Padding}"
+                          Content="{TemplateBinding Content}"
+                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pressed">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+  </ControlTheme>
+
+  <!-- 단추 묶음 -->
+  <ControlTheme x:Key="{x:Type controls:GlassButtonGroup}" TargetType="controls:GlassButtonGroup">
+    <Setter Property="Material" Value="Tinted" />
+    <Setter Property="Fill" Value="White" />
+    <Setter Property="Foreground" Value="#0B0B0C" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Padding" Value="4,0" />
+    <Setter Property="Radius" Value="999" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <controls:GlassLayer x:Name="PART_Glass"
+                               Material="{TemplateBinding Material}"
+                               Fill="{TemplateBinding Fill}"
+                               Tint="{TemplateBinding Tint}"
+                               Radius="{TemplateBinding Radius}" />
+          <ItemsPresenter x:Name="PART_ItemsPresenter" Margin="{TemplateBinding Padding}" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^[Orientation=Vertical]">
+      <Setter Property="Padding" Value="0,4" />
+      <Setter Property="Radius" Value="22" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:GlassButtonGroupItem}" TargetType="controls:GlassButtonGroupItem">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="MinWidth" Value="44" />
+    <Setter Property="Padding" Value="13,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <StackPanel x:Name="PART_Row" Orientation="Horizontal" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <controls:GlassIcon x:Name="PART_Icon"
+                                Kind="{TemplateBinding Icon}"
+                                Size="{TemplateBinding IconSize}"
+                                VerticalAlignment="Center"
+                                IsVisible="{TemplateBinding Icon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <controls:RevealBox x:Name="PART_Reveal" VerticalAlignment="Center" IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ContentPresenter x:Name="PART_Label" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center" />
+            </controls:RevealBox>
+          </StackPanel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^[Icon=null] /template/ ContentPresenter#PART_Label">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="^ /template/ ContentPresenter#PART_Label">
+      <Setter Property="Margin" Value="8,0,0,0" />
+    </Style>
+    <Style Selector="^:pressed /template/ StackPanel#PART_Row">
+      <Setter Property="Opacity" Value="0.55" />
+    </Style>
+    <Style Selector="^:disabled /template/ StackPanel#PART_Row">
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+  </ControlTheme>
+
+  <!-- 입력 칸 -->
+  <ControlTheme x:Key="{x:Type controls:GlassInput}" TargetType="controls:GlassInput">
+    <Setter Property="Height" Value="48" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="Tint" Value="0.74" />
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Panel x:Name="PART_Field" Background="Transparent" Cursor="IBeam">
+            <controls:GlassLayer x:Name="PART_Glass"
+                                 IsSwelling="False"
+                                 Droplet="Merged"
+                                 BlurRadius="3.5"
+                                 Material="{TemplateBinding Material}"
+                                 Fill="{TemplateBinding Fill}"
+                                 Tint="{TemplateBinding Tint}" />
+            <Grid x:Name="PART_Row" ColumnDefinitions="Auto,Auto,*,Auto" Margin="18,0,14,0">
+              <controls:GlassIcon Kind="{TemplateBinding StartIcon}"
+                                  Size="17"
+                                  Margin="0,0,10,0"
+                                  VerticalAlignment="Center"
+                                  Foreground="{DynamicResource MutedBrush}"
+                                  IsVisible="{TemplateBinding StartIcon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Grid.Column="1"
+                         Text="{TemplateBinding StartText}"
+                         VerticalAlignment="Center"
+                         Foreground="{DynamicResource MutedBrush}"
+                         IsVisible="{TemplateBinding StartText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <TextBox x:Name="PART_TextBox"
+                       Grid.Column="2"
+                       Classes="bare"
+                       FontSize="{TemplateBinding FontSize}"
+                       Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                       PlaceholderText="{TemplateBinding Watermark}" />
+              <TextBlock Grid.Column="3"
+                         Text="{TemplateBinding EndText}"
+                         Margin="6,0,0,0"
+                         VerticalAlignment="Center"
+                         Foreground="{DynamicResource MutedBrush}"
+                         IsVisible="{TemplateBinding EndText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </Grid>
+            <Button x:Name="PART_Clear"
+                    Theme="{StaticResource BareButton}"
+                    Width="{TemplateBinding Height}"
+                    HorizontalAlignment="Right"
+                    Opacity="0"
+                    AutomationProperties.Name="지우기">
+              <controls:GlassIcon Kind="close" Size="16" />
+            </Button>
+          </Panel>
+          <Canvas>
+            <Border x:Name="PART_Error"
+                    Canvas.Top="{TemplateBinding Height}"
+                    Canvas.Left="6"
+                    Margin="0,8,0,0"
+                    IsVisible="False"
+                    CornerRadius="14"
+                    Padding="12,6"
+                    Background="{DynamicResource DangerBrush}">
+              <TextBlock Text="{TemplateBinding ErrorMessage}" Foreground="White" FontSize="13" FontWeight="Medium" />
+            </Border>
+          </Canvas>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- 아코디언 항목 -->
+  <ControlTheme x:Key="{x:Type controls:GlassAccordionItem}" TargetType="controls:GlassAccordionItem">
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Focusable" Value="True" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <controls:GlassLayer x:Name="PART_Glass"
+                               Radius="28"
+                               Tint="0.6"
+                               BlurRadius="10"
+                               IsSwelling="{TemplateBinding IsOpen, Converter={x:Static BoolConverters.Not}}" />
+          <controls:AccordionMorph x:Name="PART_Morph">
+            <Button x:Name="PART_Header" Theme="{StaticResource BareButton}" Height="56" Padding="24,0,32,0" HorizontalContentAlignment="Left">
+              <TextBlock Text="{TemplateBinding Header}" FontSize="16" FontWeight="Medium" />
+            </Button>
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="28,24" />
+          </controls:AccordionMorph>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- 컴포넌트 칸 -->
+  <ControlTheme x:Key="{x:Type controls:Tile}" TargetType="controls:Tile">
+    <Setter Property="Margin" Value="8" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Margin="4,14,4,12" Spacing="4">
+            <TextBlock Text="{TemplateBinding Header}" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="{TemplateBinding Description}"
+                       Foreground="{DynamicResource MutedBrush}"
+                       FontSize="13"
+                       LineHeight="20"
+                       MinHeight="40"
+                       TextWrapping="Wrap" />
+          </StackPanel>
+          <Border CornerRadius="24"
+                  ClipToBounds="True"
+                  Background="{DynamicResource StageBrush}"
+                  attached:GlassScene.Surface="{DynamicResource StageColor}">
+            <controls:GridStage>
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </controls:GridStage>
+          </Border>
+        </DockPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

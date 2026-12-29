@@ -1,0 +1,78 @@
+<UserControl x:Class="AvaloniaGlass.Views.Pages.HomePage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:AvaloniaGlass.Views.CustomControls"
+             xmlns:pages="using:AvaloniaGlass.ViewModels.Pages"
+             x:DataType="pages:HomePageViewModel">
+  <UserControl.Styles>
+    <Style Selector="StackPanel.fact">
+      <Setter Property="Spacing" Value="10" />
+      <Setter Property="Margin" Value="28,30" />
+    </Style>
+    <Style Selector="StackPanel.fact > TextBlock.title">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,6,0,0" />
+    </Style>
+    <Style Selector="StackPanel.fact > TextBlock.body">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="LineHeight" Value="23" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <Border MaxWidth="1080" Margin="32,0" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1,0">
+      <StackPanel>
+        <!-- 제목과 그 위를 떠다니는 렌즈 -->
+        <controls:GridStage Height="560">
+          <Panel>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,70,0,0">
+              <controls:GlassBadge Text="Avalonia 12 · Skia 셰이더 · 감쇠 스프링" Fill="#0B0B0C" Width="190" HorizontalAlignment="Center" />
+              <TextBlock Text="화면을 휘는 유리"
+                         FontSize="92"
+                         FontWeight="Bold"
+                         LetterSpacing="-3"
+                         HorizontalAlignment="Center"
+                         Margin="0,34,0,24" />
+              <TextBlock Text="뒤에 놓인 것을 실제로 굴절시키는 컨트롤 모음입니다. 렌즈를 잡아 글자 위로 옮겨 보세요."
+                         FontSize="17"
+                         Foreground="{DynamicResource MutedBrush}"
+                         HorizontalAlignment="Center" />
+              <controls:GlassSlideToConfirm Text="밀어서 둘러보기"
+                                            Command="{Binding ExploreCommand}"
+                                            Width="320"
+                                            Margin="0,42,0,0"
+                                            HorizontalAlignment="Center" />
+            </StackPanel>
+            <controls:GlassLoupe Height="150" VerticalAlignment="Center" Margin="90,0,90,0" />
+          </Panel>
+        </controls:GridStage>
+
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1">
+          <Grid ColumnDefinitions="*,*,*">
+            <StackPanel Classes="fact">
+              <controls:GlassIcon Kind="droplet" Size="24" HorizontalAlignment="Left" />
+              <TextBlock Classes="title" Text="그림이 아니라 굴절입니다" />
+              <TextBlock Classes="body" Text="컨트롤 뒤에 먼저 그려진 화면을 읽어 테두리에서 휘고 색을 나눕니다. 뒤가 움직이면 유리 속도 움직입니다." />
+            </StackPanel>
+            <Border Grid.Column="1" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1,0">
+              <StackPanel Classes="fact">
+                <controls:GlassIcon Kind="sparkle" Size="24" HorizontalAlignment="Left" />
+                <TextBlock Classes="title" Text="모두 스프링으로 움직입니다" />
+                <TextBlock Classes="body" Text="가로와 세로가 서로 다른 속도로 튀어 물방울처럼 출렁입니다. 도중에 놓거나 다시 잡아도 끊기지 않습니다." />
+              </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="2" Classes="fact">
+              <controls:GlassIcon Kind="pause" Size="24" HorizontalAlignment="Left" />
+              <TextBlock Classes="title" Text="멈추면 완전히 쉽니다" />
+              <TextBlock Classes="body" Text="스프링이 멎은 컨트롤은 프레임을 요청하지 않고, 스크롤로 화면 밖에 나간 컨트롤은 그리지 않습니다." />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Height="72" />
+      </StackPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>
